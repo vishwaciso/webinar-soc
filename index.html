@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SOC Engineering – Detection, Monitoring & Incident Response</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+      margin: 40px;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      color: #22d3ee;
+    }
+    section {
+      margin-bottom: 50px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid #334155;
+    }
+    th, td {
+      padding: 10px;
+    }
+    th {
+      background: #0f172a;
+    }
+    code {
+      background: #020617;
+      padding: 8px;
+      display: block;
+      margin: 8px 0;
+      color: #38bdf8;
+      white-space: pre-wrap;
+    }
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>SOC Engineering – Monitoring, Detection & Incident Response</h1>
+<p><strong>Trainer:</strong> Vishwanath Gowda | Principal Cybersecurity Engineer</p>
+<p><strong>Focus:</strong> SOC, SIEM, IR, Threat Detection, Blue Team</p>
+
+<hr>
+
+<section>
+<h2>1️⃣ What is a SOC?</h2>
+<p>
+A <strong>Security Operations Center (SOC)</strong> is a centralized team responsible for
+<strong>24×7 monitoring, detection, investigation, and response</strong> to security incidents
+across networks, endpoints, cloud, and applications.
+</p>
+
+<h3>Why SOC is Critical?</h3>
+<ul>
+  <li>Real-time threat detection</li>
+  <li>Reduce Mean Time To Detect (MTTD)</li>
+  <li>Reduce Mean Time To Respond (MTTR)</li>
+  <li>Regulatory & compliance requirements</li>
+</ul>
+</section>
+
+<section>
+<h2>2️⃣ SOC Roles & Levels</h2>
+<table>
+<tr><th>Role</th><th>Responsibilities</th></tr>
+<tr><td>SOC L1</td><td>Alert monitoring, triage, escalation</td></tr>
+<tr><td>SOC L2</td><td>Deep investigation, correlation</td></tr>
+<tr><td>SOC L3</td><td>Threat hunting, malware analysis</td></tr>
+<tr><td>Incident Responder</td><td>Containment & recovery</td></tr>
+<tr><td>SOC Engineer</td><td>SIEM rules, integrations, automation</td></tr>
+</table>
+</section>
+
+<section>
+<h2>3️⃣ SOC Engineer – What They Actually Do</h2>
+<ul>
+  <li>Build & tune SIEM detection rules</li>
+  <li>Integrate log sources</li>
+  <li>Create dashboards & alerts</li>
+  <li>Reduce false positives</li>
+  <li>Automate response (SOAR)</li>
+</ul>
+</section>
+
+<section>
+<h2>4️⃣ SOC Architecture</h2>
+<ol>
+  <li>Log Sources (Servers, Firewall, EDR, Cloud)</li>
+  <li>Log Forwarders / Agents</li>
+  <li>SIEM Platform</li>
+  <li>SOAR (Automation)</li>
+  <li>Case Management</li>
+</ol>
+</section>
+
+<section>
+<h2>5️⃣ Common Log Sources</h2>
+<table>
+<tr><th>Source</th><th>What We Detect</th></tr>
+<tr><td>Windows Logs</td><td>Login failures, privilege abuse</td></tr>
+<tr><td>Linux Logs</td><td>SSH brute force</td></tr>
+<tr><td>Firewall</td><td>Port scanning, C2 traffic</td></tr>
+<tr><td>EDR</td><td>Malware, ransomware</td></tr>
+<tr><td>AWS CloudTrail</td><td>IAM misuse</td></tr>
+</table>
+</section>
+
+<section>
+<h2>6️⃣ SIEM Tools Used in SOC</h2>
+<table>
+<tr><th>Tool</th><th>Purpose</th></tr>
+<tr><td>Splunk</td><td>Enterprise SIEM</td></tr>
+<tr><td>Microsoft Sentinel</td><td>Cloud-native SIEM</td></tr>
+<tr><td>Elastic SIEM</td><td>Open-source SIEM</td></tr>
+<tr><td>QRadar</td><td>IBM SIEM</td></tr>
+<tr><td>Wazuh</td><td>Open-source SOC</td></tr>
+</table>
+</section>
+
+<section>
+<h2>7️⃣ Detection Use Cases (Real World)</h2>
+<ul>
+  <li>Multiple failed login attempts</li>
+  <li>Impossible travel</li>
+  <li>Privileged role creation</li>
+  <li>Malware execution</li>
+  <li>Data exfiltration</li>
+</ul>
+</section>
+
+<section>
+<h2>8️⃣ MITRE ATT&CK in SOC</h2>
+<p>
+MITRE ATT&CK maps attacker behavior into <strong>Tactics & Techniques</strong>,
+used by SOC teams to create detection logic.
+</p>
+
+<table>
+<tr><th>Tactic</th><th>Example</th></tr>
+<tr><td>Initial Access</td><td>Phishing</td></tr>
+<tr><td>Execution</td><td>PowerShell abuse</td></tr>
+<tr><td>Privilege Escalation</td><td>Credential dumping</td></tr>
+<tr><td>Exfiltration</td><td>Data theft</td></tr>
+</table>
+</section>
+
+<section>
+<h2>9️⃣ Incident Response Lifecycle</h2>
+<ol>
+  <li>Preparation</li>
+  <li>Detection & Analysis</li>
+  <li>Containment</li>
+  <li>Eradication</li>
+  <li>Recovery</li>
+  <li>Lessons Learned</li>
+</ol>
+</section>
+
+<section>
+<h2>🔟 LAB 1: Brute Force Detection (Linux)</h2>
+<code>
+cat /var/log/auth.log | grep "Failed password"
+</code>
+<p>Detects SSH brute force attempts</p>
+</section>
+
+<section>
+<h2>1️⃣1️⃣ LAB 2: Failed Login Correlation (Splunk)</h2>
+<code>
+index=auth sourcetype=linux_secure "Failed password"
+| stats count by src_ip
+| where count > 5
+</code>
+<p>Triggers alert for brute force</p>
+</section>
+
+<section>
+<h2>1️⃣2️⃣ LAB 3: AWS CloudTrail – IAM Abuse</h2>
+<code>
+eventName=CreateUser OR eventName=AttachUserPolicy
+</code>
+<p>Detects suspicious IAM activity</p>
+</section>
+
+<section>
+<h2>1️⃣3️⃣ LAB 4: Malware Detection (EDR)</h2>
+<code>
+process_name=powershell.exe AND command_line="*EncodedCommand*"
+</code>
+<p>Detects PowerShell-based attacks</p>
+</section>
+
+<section>
+<h2>1️⃣4️⃣ SOC Automation (SOAR)</h2>
+<ul>
+  <li>Auto-disable compromised user</li>
+  <li>Block IP in firewall</li>
+  <li>Create ticket automatically</li>
+</ul>
+</section>
+
+<section>
+<h2>1️⃣5️⃣ SOC Metrics (KPIs)</h2>
+<table>
+<tr><th>Metric</th><th>Meaning</th></tr>
+<tr><td>MTTD</td><td>Mean Time To Detect</td></tr>
+<tr><td>MTTR</td><td>Mean Time To Respond</td></tr>
+<tr><td>False Positives</td><td>Alert noise</td></tr>
+</table>
+</section>
+
+<section>
+<h2>⚖️ Ethics & Responsibility</h2>
+<p>
+✔ Monitor only authorized systems  
+<br>
+✔ Follow privacy laws  
+<br>
+❌ No misuse of logs or user data
+</p>
+</section>
+
+<footer>
+<p>© 2026 | Vishwanath Gowda | SOC Engineering Training</p>
+</footer>
+
+</body>
+</html>
